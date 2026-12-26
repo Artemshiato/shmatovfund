@@ -1,0 +1,18 @@
+{
+  "routes": [
+    { "path": "/", "title": "Opening" },
+    { "path": "/:lang", "title": "Opening (FR / RU / PT)" },
+    { "path": "/the-family", "title": "The Family" },
+    { "path": "/:lang/the-family", "title": "The Family (FR / RU / PT)" },
+    { "path": "/the-work", "title": "The Work" },
+    { "path": "/:lang/the-work", "title": "The Work (FR / RU / PT)" },
+    { "path": "/books", "title": "Books" },
+    { "path": "/:lang/books", "title": "Books (FR / RU / PT)" },
+    { "path": "/arc-methodology", "title": "ARC Methodology" },
+    { "path": "/:lang/arc-methodology", "title": "ARC Methodology (FR / RU / PT)" },
+    { "path": "/press-and-archive", "title": "Press and Archive" },
+    { "path": "/:lang/press-and-archive", "title": "Press and Archive (FR / RU / PT)" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/:lang/contact", "title": "Contact (FR / RU / PT)" }
+  ]
+}

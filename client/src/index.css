@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@source "../../node_modules/streamdown/dist/*.js";
+@source "../../node_modules/@streamdown/code/dist/*.js";
+@source "../../node_modules/@streamdown/mermaid/dist/*.js";
+@source "../../node_modules/@streamdown/math/dist/*.js";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-ivory: #f5efe3;
+  --color-paper: #fbf8f1;
+  --color-sand: #ece4d3;
+  --color-ink: #2b2a27;
+  --color-stone: #6e695f;
+  --color-forest: #1f3a2e;
+  --color-forest-deep: #172c22;
+  --color-gold: #b49a63;
+  --color-gold-soft: rgba(180, 154, 99, 0.55);
+  --color-gold-faint: rgba(180, 154, 99, 0.28);
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.125rem;
+  --background: #f5efe3;
+  --foreground: #2b2a27;
+  --card: #fbf8f1;
+  --card-foreground: #2b2a27;
+  --popover: #fbf8f1;
+  --popover-foreground: #2b2a27;
+  --primary: #1f3a2e;
+  --primary-foreground: #f5efe3;
+  --secondary: #ece4d3;
+  --secondary-foreground: #2b2a27;
+  --muted: #ece4d3;
+  --muted-foreground: #6e695f;
+  --accent: #ece4d3;
+  --accent-foreground: #1f3a2e;
+  --destructive: #9b3d2f;
+  --destructive-foreground: #f5efe3;
+  --border: rgba(43, 42, 39, 0.14);
+  --input: rgba(43, 42, 39, 0.18);
+  --ring: #b49a63;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "liga" 1, "kern" 1;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  blockquote,
+  figure figcaption {
+    font-family: var(--font-serif);
+  }
+  ::selection {
+    background: rgba(180, 154, 99, 0.35);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 4rem;
+      padding-right: 4rem;
+      max-width: 1440px;
+    }
+  }
+
+  /* Antique gold hairline rule */
+  .hairline {
+    height: 1px;
+    background: var(--color-gold-soft);
+    border: 0;
+  }
+  .hairline-strong {
+    height: 1px;
+    background: var(--color-gold);
+    border: 0;
+  }
+
+  /* Small letterspaced labels */
+  .label {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.6875rem;
+    font-weight: 500;
+  }
+
+  /* Photograph caption: place, year, subject */
+  .caption {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--color-stone);
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  /* Quiet numbered frame shown when a photograph is not supplied */
+  .quiet-frame {
+    background: var(--color-sand);
+    border: 1px solid var(--color-gold-soft);
+    outline: 1px solid var(--color-gold-faint);
+    outline-offset: 6px;
+  }
+
+  .nav-link {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 200ms ease, border-color 200ms ease;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+  }
+
+  .text-link {
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-gold-soft);
+    transition: border-color 200ms ease, color 200ms ease;
+  }
+  .text-link:hover {
+    border-bottom-color: currentColor;
+  }
+}
+
+@keyframes opening-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.opening-fade {
+  animation: opening-fade 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
